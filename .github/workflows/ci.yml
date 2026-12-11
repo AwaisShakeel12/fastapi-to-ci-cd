@@ -37,3 +37,9 @@ jobs:
       - name: Run tests
         run: |
           python -m pytest -v
+
+      # Step 5: Notify Vercel about CI status
+      - name: Notify Vercel
+        uses: vercel/repository-dispatch/actions/status@v1
+        with:
+          name: Vercel - fastapi-to-ci-cd: FastAPI CI
