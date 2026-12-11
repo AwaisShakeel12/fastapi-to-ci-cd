@@ -9,6 +9,10 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+  statuses: write
+
 jobs:
   test:
     name: Run FastAPI Tests
@@ -32,6 +36,7 @@ jobs:
         run: python -m pytest -v
 
       - name: Notify Vercel
+        if: github.event_name == 'push'
         uses: vercel/repository-dispatch/actions/status@v1
         with:
           name: "Vercel - fastapi-to-ci-cd: FastAPI CI"
